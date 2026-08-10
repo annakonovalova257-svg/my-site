@@ -1,21 +1,245 @@
-/* ===== ДОПОЛНИТЕЛЬНЫЙ КОНТЕНТ ДЛЯ ПРОКРУТКИ ===== */
-.page {
-    min-height: 100vh;
-    padding-bottom: 120px;
+/* ===== ОБЩИЕ СБРОСЫ ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; min-height: 100vh; background: #080A22; font-family: 'Comic Sans MS', cursive, sans-serif; color: #fff; overflow-x: hidden; }
+
+/* ===== ФОН (градиент) ===== */
+#bg-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0; pointer-events: none;
 }
 
-/* Индикатор прокрутки (для красоты) */
-.scroll-indicator {
-    display: block;
-    margin: 40px auto 0;
-    text-align: center;
-    color: rgba(255,255,255,0.15);
-    font-size: 14px;
-    letter-spacing: 2px;
-    animation: bounce 2s ease-in-out infinite;
+/* ===== СЛОЙ ЗВЁЗД (фон) ===== */
+.stars-layer {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                      radial-gradient(2px 2px at 50px 160px, #ddd, transparent),
+                      radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.6), transparent),
+                      radial-gradient(2px 2px at 130px 80px, #fff, transparent);
+    background-size: 200px 200px;
+    opacity: 0.3;
 }
 
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(8px); }
+/* ===== ЗВЁЗДЫ СПЕРЕДИ ===== */
+.stars-foreground {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.sparkle-star {
+    position: absolute;
+    animation: sparkle 2s ease-in-out infinite;
+}
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+/* ===== ЛУНА ===== */
+.moon-container {
+    position: fixed;
+    top: 12%;       /* было 8% — чуть ниже */
+    right: 2%;      /* было 10% — чуть правее (меньше % = ближе к краю) */
+    z-index: 3;
+    pointer-events: none;
+    width: 250px;   /* было 180px — чуть крупнее */
+    height: 250px;  /* было 180px — чуть крупнее */
+}
+.moon {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(255, 211, 111, 0.15));
+}
+.moon-ring {
+    position: absolute;
+    top: -10px; left: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    border: 2px dashed rgba(167, 169, 245, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform 0.1s linear;
+}
+
+/* ===== ОБЛАКА ===== */
+.clouds-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    display: none; /* УБРАЛА ВСЕ ОБЛАКА УДАЛИТЬ КОГДА БУДУТ ОБЛАКА */
+}
+.cloud {
+    position: absolute;
+    opacity: 0.25;
+    width: 180px;
+    height: auto;
+    animation: cloudDrift 25s linear infinite;
+}
+.cloud-1 { top: 5%; left: -180px; animation-duration: 30s; width: 200px; }
+.cloud-2 { top: 30%; left: -200px; animation-duration: 35s; width: 280px; }
+.cloud-3 { top: 65%; left: -150px; animation-duration: 28s; width: 220px; }
+.cloud-4 { top: 50%; left: -180px; animation-duration: 40s; width: 160px; }
+
+@keyframes cloudDrift {
+    0% { transform: translateX(0); opacity: 0.15; }
+    10% { opacity: 0.25; }
+    90% { opacity: 0.25; }
+    100% { transform: translateX(calc(100vw + 300px)); opacity: 0.15; }
+}
+
+/* ===== МЕНЮ ===== */
+.navbar {
+    position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+    background: rgba(8, 10, 34, 0.75); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(167,169,245,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 30px; z-index: 100;
+}
+.navbar .logo { font-size: 22px; font-weight: 900; color: #FFD36F; }
+.navbar .logo span { color: #A7A9F5; }
+.nav-links { display: flex; gap: 8px; list-style: none; flex-wrap: wrap; }
+.nav-links li button {
+    background: none; border: none; color: rgba(255,255,255,0.6);
+    font-size: 16px; font-weight: 600; padding: 8px 18px;
+    border-radius: 30px; cursor: pointer; transition: 0.3s; font-family: inherit;
+}
+.nav-links li button:hover { color: #fff; background: rgba(115,119,232,0.15); }
+.nav-links li button.active { color: #FFD36F; background: rgba(255,211,111,0.12); }
+
+/* ===== КОНТЕНТ ===== */
+.main-wrapper { position: relative; z-index: 10; min-height: 100vh; padding-top: 80px; }
+.page { display: none; padding: 40px 30px 80px; max-width: 1000px; margin: 0 auto; animation: fadeUp 0.5s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.page h1 { font-size: clamp(36px,6vw,64px); color: #FFD36F; margin-bottom:20px; text-shadow: 0 0 40px rgba(255,211,111,0.05); }
+.page p { font-size:18px; line-height:1.8; color:rgba(255,255,255,0.8); margin-bottom:16px; max-width:700px; }
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; margin-top:20px; }
+.gallery-grid .card { background:rgba(167,169,245,0.06); border-radius:16px; padding:20px; text-align:center; border:1px solid rgba(167,169,245,0.08); transition:0.3s; backdrop-filter:blur(4px); }
+.gallery-grid .card:hover { background:rgba(167,169,245,0.12); transform:translateY(-4px); }
+.gallery-grid .card .icon { font-size:48px; display:block; margin-bottom:10px; }
+.gallery-grid .card h3 { color:#FFD36F; font-size:18px; margin-bottom:6px; }
+
+/* ===== КНОПКИ ===== */
+.btn { display:inline-block; padding:12px 32px; background:rgba(115,119,232,0.15); border:1px solid #A7A9F5; border-radius:30px; color:#A7A9F5; font-weight:600; text-decoration:none; transition:0.3s; cursor:pointer; font-family:inherit; font-size:16px; }
+.btn:hover { background:rgba(115,119,232,0.25); box-shadow:0 0 30px rgba(115,119,232,0.1); }
+.btn-primary { background:#FFD36F; border-color:#FFD36F; color:#080A22; }
+.btn-primary:hover { background:#FFE08A; box-shadow:0 0 40px rgba(255,211,111,0.2); }
+.shortly-badge { display:inline-block; padding:8px 28px; border:2px solid #A7A9F5; border-radius:30px; color:#A7A9F5; font-size:14px; letter-spacing:3px; text-transform:uppercase; }
+
+/* ===== КОНТАКТЫ ===== */
+.contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-top:30px; }
+.contact-card { background:rgba(167,169,245,0.05); border-radius:16px; padding:20px; text-align:center; border:1px solid rgba(167,169,245,0.06); font-size:16px; color:rgba(255,255,255,0.7); }
+
+/* ===== КОТИК ===== */
+.cat-container {
+    position: fixed; bottom: 20px; right: 20px;
+    z-index: 200; display: flex; flex-direction: column; align-items: flex-end;
+}
+.cat-avatar {
+    width: 250px; height: 250px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 4px 20px rgba(115,119,232,0.15));
+}
+.cat-avatar:hover { transform: scale(1.05); }
+
+.cat-bubble {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(167,169,245,0.2);
+    border-radius: 24px;           /* ещё более круглые углы */
+    padding: 18px 28px;            /* больше воздуха внутри */
+    margin-bottom: 12px;
+    max-width: 420px;              /* шире на 80px (было 340px) */
+    font-size: 18px;               /* текст крупнее */
+    color: rgba(255,255,255,0.9);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.3s ease;
+    pointer-events: auto;
+
+    /* 👇 СДВИГАЕМ ВЛЕВО */
+    margin-right: 20px;            /* дополнительный отступ справа — прижимает окошко левее */
+}
+.cat-bubble.visible { opacity: 1; transform: translateY(0); }
+
+/*
+.cat-bubble::after {
+    content: ''; position: absolute; bottom: -10px; right: 30px;
+    border-left: 10px solid transparent; border-right: 10px solid transparent;
+    border-top: 12px solid rgba(255,255,255,0.08);
+}
+.bubble-btn {
+    background: rgba(115,119,232,0.2); border: none; color: #A7A9F5;
+    padding: 4px 12px; border-radius: 20px; font-size: 11px;
+    cursor: pointer; font-family: inherit; transition: 0.3s;
+}
+.bubble-btn:hover { background: rgba(115,119,232,0.4); }
+.bubble-author { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 4px; text-align: right; }
+*/
+/* ===== АДАПТИВ ===== */
+@media (max-width:700px) {
+    .navbar { flex-direction: column; height: auto; padding: 12px 16px; }
+    .main-wrapper { padding-top: 100px; }
+    .cat-avatar { width: 80px; height: 80px; }
+    .cat-bubble { max-width: 180px; font-size: 12px; }
+    .moon-container { width: 100px; height: 100px; top: 5%; right: 5%; }
+}
+
+/* ===== ТВОЁ КОЛЬЦО ВОКРУГ ЛУНЫ ===== */
+.moon-ring-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 130%;  /* чуть больше луны, чтобы кольцо было вокруг */
+    height: 130%;
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(0deg);
+    pointer-events: none;
+    transition: transform 0.05s linear;
+    filter: drop-shadow(0 0 20px rgba(167, 169, 245, 0.1));
+}
+
+/* ===== СВЕЧЕНИЕ С АНИМАЦИЕЙ ===== */
+
+.moon {
+    animation: moonGlow 3s ease-in-out infinite alternate;
+}
+
+.moon-ring-image {
+    animation: ringGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    0% {
+        filter: drop-shadow(0 0 20px rgba(255, 235, 200, 0.15))
+                drop-shadow(0 0 50px rgba(255, 220, 180, 0.05));
+    }
+    100% {
+        filter: drop-shadow(0 0 40px rgba(255, 235, 200, 0.30))
+                drop-shadow(0 0 80px rgba(255, 220, 180, 0.10));
+    }
+}
+
+@keyframes ringGlow {
+    0% {
+        filter: drop-shadow(0 0 15px rgba(167, 169, 245, 0.10))
+                drop-shadow(0 0 40px rgba(167, 169, 245, 0.02));
+    }
+    100% {
+        filter: drop-shadow(0 0 30px rgba(167, 169, 245, 0.25))
+                drop-shadow(0 0 60px rgba(167, 169, 245, 0.06));
+    }
 }
