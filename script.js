@@ -1,6 +1,5 @@
-// ============================================================
-// 1. ФРАЗЫ КОТИКА
-// ============================================================
+/* то что кис говорит типа*/
+
 const catMessages = [
     ' 🐱✨',
     '🌟',
@@ -36,12 +35,12 @@ function nextCatMessage() {
     msg.textContent = getCatMessage();
 }
 
-// Показываем котика через 2 секунды
+// кис появл через 2 сек
 setTimeout(() => { toggleCatBubble(); }, 2000);
 
-// ============================================================
-// 2. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
-// ============================================================
+
+// переключение вкладоу
+
 
 const buttons = document.querySelectorAll('.nav-links button');
 const pages = {
@@ -72,9 +71,9 @@ buttons.forEach(btn => {
     });
 });
 
-// ============================================================
-// 3. ФОН НА CANVAS
-// ============================================================
+
+// фон канвас
+
 
 const canvas = document.getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
@@ -104,28 +103,28 @@ function drawBackground(page) {
 window.addEventListener('resize', () => { resize(); drawBackground(currentPage); });
 window.addEventListener('load', () => { resize(); drawBackground('home'); });
 
-// ============================================================
-// 4. ★★★ ВРАЩЕНИЕ ТВОЕГО КОЛЬЦА (ВСЕГДА + СКРОЛЛ) ★★★
-// ============================================================
+
+// вращение кольца
+
 
 const moonRingImage = document.getElementById('moonRingImage');
 
-// --- Состояние вращения ---
-let currentAngle = 0;          // текущий угол поворота
-let isScrolling = false;       // флаг, что пользователь скроллит
-let scrollVelocity = 0;        // "сила" скролла
+// Состояние вращения
+let currentAngle = 0;          // угол поворота
+let isScrolling = false;       // узнаю что человек скроллит
+let scrollVelocity = 0;        // сила скролл
 let lastScrollY = window.scrollY || 0;
 
-// --- Фоновая анимация (60 раз в секунду) ---
+// Фоновая анимация 60 раз в сек
 function autoRotate() {
-    // Базовая скорость вращения (чем меньше число, тем медленнее)
-    const baseSpeed = 0.07;    // очень медленно (можно менять)
+    // базовая скорость вращения меньше медленеее
+    const baseSpeed = 0.07;    
     
-    // Если пользователь скроллит — добавляем скорость от скролла
+    //если скроллит то плюс скорость
     let extraSpeed = 0;
     if (isScrolling) {
         extraSpeed = scrollVelocity * 0.09; // плавное затухание
-        // Постепенно уменьшаем влияние скролла (инерция)
+        // инерция уменшаю скорость
         scrollVelocity *= 0.98;
         if (Math.abs(scrollVelocity) < 0.001) {
             scrollVelocity = 0;
@@ -139,28 +138,28 @@ function autoRotate() {
     // Применяем поворот к кольцу
     moonRingImage.style.transform = `translate(-50%, -50%) rotate(${currentAngle}deg)`;
     
-    // Запускаем следующий кадр анимации
+    // некст кадр анимации
     requestAnimationFrame(autoRotate);
 }
 
-// --- Отслеживаем скролл ---
+// слежка за скроллом
 window.addEventListener('scroll', () => {
     const currentScrollY = window.scrollY || window.pageYOffset || 0;
-    // Вычисляем скорость скролла (разница между текущим и прошлым положением)
+    // узвем скорость скролла (разница между текущим и прошлым)
     scrollVelocity = (currentScrollY - lastScrollY);
     lastScrollY = currentScrollY;
     
-    // Если скорость не нулевая — значит пользователь скроллит
+    // если скорость не ноль значит есть скролл
     if (Math.abs(scrollVelocity) > 0.5) {
         isScrolling = true;
     }
 });
 
-// --- Запускаем бесконечное вращение ---
+//бесконеч вращение
 autoRotate();
-// ============================================================
-// 5. ГЕНЕРАЦИЯ ПЕРЕДНИХ ЗВЁЗД (SPARKLE)
-// ============================================================
+
+// передние звезды
+
 
 const container = document.getElementById('starsForeground');
 const sparkleImages = ['✨', '⭐', '✦', '★'];
@@ -178,4 +177,4 @@ for (let i = 0; i < 15; i++) {
     container.appendChild(el);
 }
 
-console.log('✨ Starlight Pack с твоим кольцом загружен!');
+console.log('загружено');
