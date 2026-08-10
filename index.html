@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlight Pack ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== ФОН (задний слой) ===== -->
+    <div class="stars-layer" id="starsLayer"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ===== ОБЛАКА (средний слой) ===== -->
+    <div class="clouds-layer" id="cloudsLayer">
+        <img src="images/cloud1.png" class="cloud cloud-1" alt="cloud">
+        <img src="images/cloud2.png" class="cloud cloud-2" alt="cloud">
+        <img src="images/cloud1.png" class="cloud cloud-3" alt="cloud">
+        <img src="images/cloud2.png" class="cloud cloud-4" alt="cloud">
+    </div>
+
+    <!-- ===== ЛУНА С ОБОДКОМ ===== -->
+    <div class="moon-container" id="moonContainer">
+        <img src="images/moon.png" class="moon" id="moon" alt="moon">
+        <div class="moon-ring" id="moonRing"></div>
+    </div>
+
+    <!-- ===== ЗВЁЗДЫ (передний слой) ===== -->
+    <div class="stars-foreground" id="starsForeground"></div>
+
+    <!-- ===== КОТИК С ОКОШКОМ ===== -->
+    <div class="cat-container">
+        <div class="cat-bubble" id="catBubble">
+            <p class="bubble-text" id="catMessage">Мяу... Привет! Я звёздный кот 🐱✨</p>
+            <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                <button class="bubble-btn" onclick="nextCatMessage()">Сказать ещё</button>
+                <button class="bubble-btn" onclick="toggleCatBubble()">Закрыть</button>
+            </div>
+            <div class="bubble-author">— Космокот</div>
+        </div>
+        <img src="images/cat.png" class="cat-avatar" id="catAvatar" alt="cat" onclick="toggleCatBubble()">
+    </div>
+
+    <!-- ===== МЕНЮ ===== -->
+    <nav class="navbar">
+        <a href="#" class="logo">✨ STAR<span>LIGHT</span></a>
+        <ul class="nav-links">
+            <li><button class="active" data-page="home">Главная</button></li>
+            <li><button data-page="gallery">Галерея</button></li>
+            <li><button data-page="about">Обо мне</button></li>
+            <li><button data-page="contact">Контакты</button></li>
+        </ul>
+    </nav>
+
+    <!-- ===== КОНТЕНТ (ПРОКРУЧИВАЕТСЯ) ===== -->
+    <div class="main-wrapper">
+
+        <!-- ГЛАВНАЯ -->
+        <section class="page active" id="page-home">
+            <div style="text-align:center; padding:20px 0 10px;">
+                <h1 class="glow-text">start ing</h1>
+                <p style="font-size:20px; color:#A7A9F5; margin-top:-10px;">твой космический уголок</p>
+                <div style="margin-top:30px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+                    <a href="#" class="btn btn-primary" onclick="switchPage('gallery')">Смотреть работы</a>
+                    <a href="#" class="btn" onclick="switchPage('contact')">Связаться</a>
+                </div>
+                <div style="margin-top:60px;">
+                    <span class="shortly-badge">SHORTLY</span>
+                </div>
+            </div>
+
+            <!-- 👇 ЭТОТ БЛОК МОЖНО ЛИСТАТЬ ВНИЗ 👇 -->
+            <div style="margin-top:80px; border-top:1px solid rgba(167,169,245,0.08); padding-top:40px;">
+                <h2>Добро пожаловать</h2>
+                <p>Это мой маленький космический уголок. Здесь я показываю свои работы, делюсь идеями и вдохновением. Листай дальше, чтобы узнать больше.</p>
+                <p style="margin-top:10px;">🌙 <strong>Сейчас на сайте:</strong> вечернее настроение, звёзды и немного магии.</p>
+            </div>
+
+            <!-- 👇 МНОГО КОНТЕНТА ДЛЯ ПРОКРУТКИ 👇 -->
+            <div style="margin-top:60px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;">
+                <div style="background:rgba(167,169,245,0.05); border-radius:16px; padding:24px; text-align:center; border:1px solid rgba(167,169,245,0.06);">
+                    <div style="font-size:36px;">🎨</div>
+                    <h3 style="color:#FFD36F; margin:10px 0 4px;">12 работ</h3>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.4);">в галерее</p>
+                </div>
+                <div style="background:rgba(167,169,245,0.05); border-radius:16px; padding:24px; text-align:center; border:1px solid rgba(167,169,245,0.06);">
+                    <div style="font-size:36px;">⭐</div>
+                    <h3 style="color:#FFD36F; margin:10px 0 4px;">4.9</h3>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.4);">средняя оценка</p>
+                </div>
+                <div style="background:rgba(167,169,245,0.05); border-radius:16px; padding:24px; text-align:center; border:1px solid rgba(167,169,245,0.06);">
+                    <div style="font-size:36px;">🌌</div>
+                    <h3 style="color:#FFD36F; margin:10px 0 4px;">всегда открыта</h3>
+                    <p style="font-size:14px; color:rgba(255,255,255,0.4);">к новым идеям</p>
+                </div>
+            </div>
+
+            <!-- 👇 ЕЩЁ КОНТЕНТ ДЛЯ ПРОКРУТКИ 👇 -->
+            <div style="margin-top:80px; padding:30px; background:rgba(167,169,245,0.03); border-radius:20px; border:1px solid rgba(167,169,245,0.05);">
+                <h2>Мои любимые техники</h2>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+                    <span style="background:rgba(255,211,111,0.1); color:#FFD36F; padding:8px 20px; border-radius:30px; font-size:14px;">🎨 Акварель</span>
+                    <span style="background:rgba(255,211,111,0.1); color:#FFD36F; padding:8px 20px; border-radius:30px; font-size:14px;">🖌️ Акрил</span>
+                    <span style="background:rgba(255,211,111,0.1); color:#FFD36F; padding:8px 20px; border-radius:30px; font-size:14px;">💻 Цифровая живопись</span>
+                    <span style="background:rgba(255,211,111,0.1); color:#FFD36F; padding:8px 20px; border-radius:30px; font-size:14px;">✏️ Скетчинг</span>
+                    <span style="background:rgba(255,211,111,0.1); color:#FFD36F; padding:8px 20px; border-radius:30px; font-size:14px;">🌙 Ночные пейзажи</span>
+                </div>
+            </div>
+
+            <!-- 👇 ЕЩЁ НЕМНОГО КОНТЕНТА 👇 -->
+            <div style="margin-top:60px; text-align:center; padding:20px;">
+                <p style="color:rgba(255,255,255,0.3); font-size:14px;">✨ Листай дальше — сайт ещё не закончился! ✨</p>
+                <div style="margin-top:20px; display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+                    <span style="opacity:0.2;">🌙</span>
+                    <span style="opacity:0.3;">⭐</span>
+                    <span style="opacity:0.2;">🌙</span>
+                    <span style="opacity:0.3;">⭐</span>
+                    <span style="opacity:0.2;">🌙</span>
+                </div>
+            </div>
+
+            <div style="height:80px;"></div>
+        </section>
+
+        <!-- ГАЛЕРЕЯ -->
+        <section class="page" id="page-gallery">
+            <h1>Галерея</h1>
+            <p>Твои работы будут здесь.</p>
+            <div class="gallery-grid">
+                <div class="card"><span class="icon">🌙</span><h3>Лунная ночь</h3><p>акварель, 2025</p></div>
+                <div class="card"><span class="icon">✨</span><h3>Звёздный дождь</h3><p>цифра, 2025</p></div>
+                <div class="card"><span class="icon">🌌</span><h3>Космос внутри</h3><p>акрил, 2024</p></div>
+                <div class="card"><span class="icon">🪐</span><h3>Кольца Сатурна</h3><p>цифра, 2024</p></div>
+            </div>
+            <div style="height:60px;"></div>
+        </section>
+
+        <!-- ОБО МНЕ -->
+        <section class="page" id="page-about">
+            <h1>Обо мне</h1>
+            <p>Привет! Я — художник-иллюстратор. Рисую с детства, обожаю космическую эстетику и уютные ночные пейзажи. Этот сайт — моя маленькая галерея под открытым небом.</p>
+            <p>Здесь ты найдёшь работы в разных техниках: от акварели до цифровой иллюстрации. Вдохновляюсь звёздами, облаками и тишиной ночи.</p>
+            <div style="height:60px;"></div>
+        </section>
+
+        <!-- КОНТАКТЫ -->
+        <section class="page" id="page-contact">
+            <h1>Контакты</h1>
+            <p>Свяжись со мной ✨</p>
+            <div class="contact-grid">
+                <div class="contact-card">📧 hello@starlight.art</div>
+                <div class="contact-card">📱 @starlight_artist</div>
+                <div class="contact-card">🖼️ @starlight.art</div>
+            </div>
+            <div style="height:60px;"></div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
