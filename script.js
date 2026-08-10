@@ -2,13 +2,11 @@
 // 1. ФРАЗЫ КОТИКА
 // ============================================================
 const catMessages = [
-    'Мяу... Привет! Я звёздный кот 🐱✨',
-    'Звёзды сегодня особенно яркие! 🌟',
-    'Ты художник? Я тоже люблю рисовать! 🎨',
-    'Мяу... Луна сегодня полная 🌙',
-    'Космос — это бесконечное вдохновение ✨',
-    'Хочешь, покажу тебе созвездие кота? 😸',
-    'Ты молодец, что создаёшь красоту! 💫'
+    ' 🐱✨',
+    '🌟',
+    ' 🌙',
+    ' ✨',
+    ' 💫'
 ];
 
 let currentMessage = 0;
@@ -85,7 +83,6 @@ let W, H;
 function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
-    drawBackground(currentPage);
 }
 
 const themes = {
@@ -104,59 +101,81 @@ function drawBackground(page) {
     ctx.fillRect(0, 0, W, H);
 }
 
-window.addEventListener('resize', resize);
-window.addEventListener('load', () => {
-    resize();
-    drawBackground('home');
-});
+window.addEventListener('resize', () => { resize(); drawBackground(currentPage); });
+window.addEventListener('load', () => { resize(); drawBackground('home'); });
 
 // ============================================================
-// 4. ★★★ ВРАЩЕНИЕ ОБОДКА ПРИ СКРОЛЛЕ ★★★
+// 4. ★★★ ВРАЩЕНИЕ ТВОЕГО КОЛЬЦА (ВСЕГДА + СКРОЛЛ) ★★★
 // ============================================================
 
-const moonRing = document.getElementById('moonRing');
+const moonRingImage = document.getElementById('moonRingImage');
 
-function updateRingRotation() {
-    if (!moonRing) return;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = maxScroll > 0 ? scrollY / maxScroll : 0;
-    const angle = percent * 720; // 2 полных оборота
-    moonRing.style.transform = `rotate(${angle}deg)`;
+// --- Состояние вращения ---
+let currentAngle = 0;          // текущий угол поворота
+let isScrolling = false;       // флаг, что пользователь скроллит
+let scrollVelocity = 0;        // "сила" скролла
+let lastScrollY = window.scrollY || 0;
+
+// --- Фоновая анимация (60 раз в секунду) ---
+function autoRotate() {
+    // Базовая скорость вращения (чем меньше число, тем медленнее)
+    const baseSpeed = 0.07;    // очень медленно (можно менять)
+    
+    // Если пользователь скроллит — добавляем скорость от скролла
+    let extraSpeed = 0;
+    if (isScrolling) {
+        extraSpeed = scrollVelocity * 0.09; // плавное затухание
+        // Постепенно уменьшаем влияние скролла (инерция)
+        scrollVelocity *= 0.98;
+        if (Math.abs(scrollVelocity) < 0.001) {
+            scrollVelocity = 0;
+            isScrolling = false;
+        }
+    }
+    
+    // Общий угол = базовая скорость + скорость от скролла
+    currentAngle += baseSpeed + extraSpeed;
+    
+    // Применяем поворот к кольцу
+    moonRingImage.style.transform = `translate(-50%, -50%) rotate(${currentAngle}deg)`;
+    
+    // Запускаем следующий кадр анимации
+    requestAnimationFrame(autoRotate);
 }
 
-// Обновляем при скролле
-window.addEventListener('scroll', updateRingRotation);
-
-// Обновляем при изменении размера окна
-window.addEventListener('resize', () => {
-    setTimeout(updateRingRotation, 100);
+// --- Отслеживаем скролл ---
+window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+    // Вычисляем скорость скролла (разница между текущим и прошлым положением)
+    scrollVelocity = (currentScrollY - lastScrollY);
+    lastScrollY = currentScrollY;
+    
+    // Если скорость не нулевая — значит пользователь скроллит
+    if (Math.abs(scrollVelocity) > 0.5) {
+        isScrolling = true;
+    }
 });
 
-// Обновляем при загрузке
-window.addEventListener('load', () => {
-    setTimeout(updateRingRotation, 200);
-});
-
+// --- Запускаем бесконечное вращение ---
+autoRotate();
 // ============================================================
 // 5. ГЕНЕРАЦИЯ ПЕРЕДНИХ ЗВЁЗД (SPARKLE)
 // ============================================================
 
 const container = document.getElementById('starsForeground');
-if (container) {
-    const sparkleImages = ['✨', '⭐', '✦', '★'];
-    for (let i = 0; i < 15; i++) {
-        const el = document.createElement('div');
-        el.className = 'sparkle-star';
-        el.textContent = sparkleImages[i % sparkleImages.length];
-        el.style.left = Math.random() * 95 + '%';
-        el.style.top = Math.random() * 95 + '%';
-        el.style.fontSize = (Math.random() * 20 + 12) + 'px';
-        el.style.animationDelay = (Math.random() * 3) + 's';
-        el.style.animationDuration = (Math.random() * 2 + 2) + 's';
-        el.style.color = ['#FFD36F', '#FFE08A', '#fff', '#A7A9F5'][i % 4];
-        container.appendChild(el);
-    }
+const sparkleImages = ['✨', '⭐', '✦', '★'];
+
+for (let i = 0; i < 15; i++) {
+    const el = document.createElement('div');
+    el.className = 'sparkle-star';
+    el.textContent = sparkleImages[i % sparkleImages.length];
+    el.style.left = Math.random() * 95 + '%';
+    el.style.top = Math.random() * 95 + '%';
+    el.style.fontSize = (Math.random() * 20 + 12) + 'px';
+    el.style.animationDelay = (Math.random() * 3) + 's';
+    el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    el.style.color = ['#FFD36F', '#FFE08A', '#fff', '#A7A9F5'][i % 4];
+    container.appendChild(el);
 }
 
-console.log('✨ Starlight Pack с прокруткой загружен!');
+console.log('✨ Starlight Pack с твоим кольцом загружен!');
